@@ -99,21 +99,18 @@ const AJUSTES_IOS = {
   iphone_7:           { velocidadCursor: 85,  modo: "Modo Sencillo",  toque: 0.25, refinamiento: 0.68, controlBoton: "Estándar",          controlBotonDuracion: 0.20 },
   iphone_6_plus:      { velocidadCursor: 80,  modo: "Modo Sencillo",  toque: 0.30, refinamiento: 0.65, controlBoton: "Estándar",          controlBotonDuracion: 0.25 },
   iphone_se_2022:     { velocidadCursor: 105, modo: "Modo Individual",toque: 0.15, refinamiento: 0.85, controlBoton: "Estándar",          controlBotonDuracion: 0.10 },
-  __default__:        { velocidadCursor: 110, modo: "Modo Individual",toque: 0.15, refinamiento: 0.88, controlBoton: "Estándar",          controlBotonDuracion: 0.20 },
   iphone_se_2020:     { velocidadCursor: 100, modo: "Modo Sencillo",  toque: 0.20, refinamiento: 0.80, controlBoton: "Estándar",          controlBotonDuracion: 0.15 },
 };
 
-function correrLoader(loaderEl, onDone, duracionMs = 66000) {
+function correrLoader(loaderEl, onDone, duracionMs = 10000) {
   loaderEl.classList.remove("oculto");
   const textoEl = loaderEl.querySelector(".loader-texto");
   const barraEl = loaderEl.querySelector(".loader-barra-fill");
 
-  const inicio = Date.now();
-  const pasoMs = 120;
+  const inicio = performance.now();
 
   const interval = setInterval(() => {
-    const transcurrido = Date.now() - inicio;
-    const progreso = Math.min(100, Math.round((transcurrido / duracionMs) * 100));
+    const progreso = Math.min(100, Math.floor(((performance.now() - inicio) / duracionMs) * 100));
 
     if (textoEl) textoEl.textContent = `Generando... ${progreso}%`;
     if (barraEl) barraEl.style.width = progreso + "%";
@@ -126,7 +123,7 @@ function correrLoader(loaderEl, onDone, duracionMs = 66000) {
         onDone();
       }, 250);
     }
-  }, pasoMs);
+  }, 90);
 }
 
 window.SensiApp = {
@@ -199,7 +196,7 @@ window.SensiApp = {
       config.seccionesAOcultar.forEach((el) => el.classList.add("oculto"));
 
       if (config.esApple) {
-        const datos = AJUSTES_IOS[config.modeloId] || AJUSTES_IOS.__default__;
+        const datos = AJUSTES_IOS[config.modeloId];
         if (datos && config.elsIOS) {
           config.elsIOS.velocidad.textContent = `${datos.velocidadCursor} (${datos.modo})`;
           config.elsIOS.toque.textContent = `${datos.toque} segundos`;

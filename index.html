@@ -2320,7 +2320,7 @@
     <div class="soporte-telegram-box">
       <div class="soporte-telegram-texto">¿Dudas o soporte? Contáctanos<br>⚙️👹👺🇦🇱</div>
       <div class="soporte-telegram-manita">👇</div>
-      <a href="https://t.me/SensiArabeVip?text=Hola%20bro%20%F0%9F%91%B9%20Info%20para%20obtener%20la%20contrase%C3%B1a%20VIP%20del%20Generador%20Sensi%20%C3%81rabe%20Oficial%20S%3A.S%3A.VI-66%20%E2%9A%99%EF%B8%8F%F0%9F%91%BA%F0%9F%87%A6%F0%9F%87%B1%F0%9F%94%A5" target="_blank" rel="noopener" class="soporte-telegram-link" aria-label="Contactar por Telegram">
+      <a href="https://t.me/soportegenerador_bot" target="_blank" rel="noopener" class="soporte-telegram-link" aria-label="Contactar por Telegram">
         <i class="fa-brands fa-telegram"></i>
       </a>
     </div>
@@ -2715,7 +2715,7 @@
   <div id="soporte-fase3">
     <div class="soporte-titulo">Soporte Oficial del Generador</div>
     <div class="soporte-manita">👇</div>
-    <a href="https://t.me/SensiArabeVip?text=%F0%9F%91%B9%20Hola%20hermano%20tuve%20un%20problema%20con%20el%20generador%20necesito%20ayuda%20%E2%9A%99%EF%B8%8F%F0%9F%91%87" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i></a>
+    <a href="https://t.me/soportegenerador_bot" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i></a>
   </div>
 
   </div>
@@ -2829,7 +2829,7 @@
       <button class="btn-rojo-neon oculto fase4-btn-regresar" id="fase4-clan-regresar" style="margin-top:10px;">« Regresar</button>
     </div>
 
-    <!-- ---- Pantalla de carga reutilizable (66s) antes de cualquier
+    <!-- ---- Pantalla de carga reutilizable (10s) antes de cualquier
          búsqueda: HUD, Combo o Clan ---- -->
     <div id="fase4-carga" class="fase4-panel oculto">
       <div class="fase4-carga-anillo">
@@ -3028,7 +3028,7 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
     <div id="soporte-fase6">
       <div class="soporte-titulo">Soporte Oficial del Generador</div>
       <div class="soporte-manita">👇</div>
-      <a href="https://t.me/SensiArabeVip?text=%F0%9F%91%B9%20Hola%20hermano%20tuve%20un%20problema%20con%20el%20generador%20necesito%20ayuda%20%E2%9A%99%EF%B8%8F%F0%9F%91%87" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i></a>
+      <a href="https://t.me/soportegenerador_bot" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i></a>
     </div>
 
     <div class="marca-sello fase4-marca" style="margin-top:34px;">S:.S:.VI-66</div>
@@ -4146,14 +4146,14 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
     document.getElementById(id).classList.remove("oculto");
   }
 
-  /* Pantalla de carga (66s) antes de mostrar el resultado final de
+  /* Pantalla de carga (10s) antes de mostrar el resultado final de
      cualquiera de las 3 secciones -- círculo con bolita girando,
      degradado gris->morado->rojo->azul (ver CSS .fase4-carga-*). */
   function mostrarCargaFase4(callback) {
     mostrarPanelFase4("fase4-carga");
     const anillo = document.querySelector(".fase4-carga-anillo");
     const porcentaje = document.getElementById("fase4-carga-porcentaje");
-    const duracionMs = 33000;
+    const duracionMs = 10000;
     const inicio = performance.now();
     function tick(ahora) {
       const transcurrido = ahora - inicio;
