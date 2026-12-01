@@ -1176,6 +1176,65 @@
     margin-bottom: 4px;
   }
 
+  /* ---- Fase 2: aviso dorado (solo celulares) y desplegable neón ---- */
+  .bienvenida-aviso {
+    margin: 18px 0;
+    padding: 14px 16px;
+    text-align: center;
+    border: 1px solid #D4AF37;
+    border-radius: 14px;
+    background: rgba(24, 16, 0, 0.62);
+    color: #F5D76E;
+    line-height: 1.65;
+    text-shadow: 0 0 6px rgba(212,175,55,0.7);
+    box-shadow: 0 0 14px rgba(212,175,55,0.35), inset 0 0 12px rgba(212,175,55,0.12);
+    animation: avisoDorado 3.2s ease-in-out infinite;
+  }
+  .bienvenida-aviso b { color: #FFF3C4; }
+  .bienvenida-aviso .aviso-titulo {
+    display: block;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  @keyframes avisoDorado {
+    0%, 100% { box-shadow: 0 0 10px rgba(212,175,55,0.3), inset 0 0 10px rgba(212,175,55,0.1); }
+    50%      { box-shadow: 0 0 22px rgba(212,175,55,0.65), inset 0 0 16px rgba(212,175,55,0.2); }
+  }
+  .bienvenida-leyenda details { margin: 20px 0 8px 0; }
+  .bienvenida-leyenda summary {
+    list-style: none;
+    cursor: pointer;
+    text-align: center;
+    padding: 13px 14px;
+    border: 1px solid #B026FF;
+    border-radius: 14px;
+    background: rgba(18, 0, 28, 0.6);
+    color: #FFFFFF;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 6px #B026FF, 0 0 14px #B026FF;
+    box-shadow: 0 0 14px rgba(176,38,255,0.55), inset 0 0 12px rgba(176,38,255,0.18);
+    animation: pulsoDesplegable 2.4s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bienvenida-leyenda summary::-webkit-details-marker { display: none; }
+  .bienvenida-leyenda summary::after {
+    content: " ▼";
+    display: inline-block;
+    transition: transform .25s ease;
+  }
+  .bienvenida-leyenda details[open] > summary::after { transform: rotate(180deg); }
+  .bienvenida-leyenda details[open] > summary {
+    border-color: #E10600;
+    text-shadow: 0 0 6px #E10600, 0 0 14px #E10600;
+    box-shadow: 0 0 14px rgba(225,6,0,0.55), inset 0 0 12px rgba(225,6,0,0.18);
+  }
+  @keyframes pulsoDesplegable {
+    0%, 100% { box-shadow: 0 0 10px rgba(176,38,255,0.4), inset 0 0 10px rgba(176,38,255,0.14); }
+    50%      { box-shadow: 0 0 24px rgba(176,38,255,0.85), inset 0 0 16px rgba(176,38,255,0.28); }
+  }
+
   /* ---- Letrero de neón: parpadeo + colores variados en las letras ----
      Se aplica por posición (nth-of-type) para no tener que tocar el
      texto en el HTML. Cada título/palabra resaltada queda con su
@@ -2336,61 +2395,62 @@
   </video>
   <div id="bienvenida-overlay-oscuro"></div>
   <img src="Logo_bloqueo.png" class="logo" alt="Sensi Árabe Vip">
-  <div class="bienvenida-titulo">🩸🎯 BIENVENIDO A SENSI ÁRABE VIP 🎯🩸</div>
+  <div class="bienvenida-titulo">🩸🎯 BIENVENIDO A SENSI ÁRABE VIP <span class="bienvenida-morado">الأفضل</span> 🎯🩸</div>
+
   <div class="bienvenida-linea">
-    👺 Si has entrado aquí es porque eres diferente al resto...<br><br>
-    🔥 Aquí no vienes a probar suerte…<br>
-    vienes a buscar la configuración que te haga jugar diferente.
-    Y a destacar ☝️⚙️📱👺
-  </div>
-  <div class="bienvenida-linea">
-    👑 <span class="bienvenida-morado">GENERADOR OFICIAL</span><br>
-    🎯 SENSIBILIDADES<br>
-    👹👺 Android &amp; IOS<br>
-    ⚡ CONFIGURACIONES<br>
-    ⚙️📱🇦🇱 AJUSTES VIP<br>
-    <span class="bienvenida-morado">الأفضل — LOS MEJORES</span>
-  </div>
-  <div class="bienvenida-linea">
-    🔐 Acceso exclusivo para quienes buscan llevar tu juego al siguiente nivel.
+    👺 <b>Si estás aquí, ya no eres uno más.</b><br>
+    Llegaste al lugar donde la sensibilidad deja de ser suerte y se convierte en
+    <span class="bienvenida-morado"><b>precisión</b></span>. 💀
   </div>
 
   <div class="bienvenida-leyenda">
-    <h2>👹🎯 S:.S:.VI-66 - MENÚ &amp; GENERADOR OFICIAL 🇦🇱💀</h2>
-    <p class="leyenda-arabe">نحن الأفضل - NOSOTROS SOMOS LOS MEJORES 🔥</p>
+    <h2>🔥 TODO JUGADOR PASA POR LO MISMO 👹</h2>
+    <p>Copiar sensis de otros. Probar mil configuraciones. Cambiar cada semana y nunca sentirse cómodo. 📱</p>
+    <p>Y el problema nunca fue tu habilidad. 👹 <strong>Fue que esa configuración no estaba hecha para tu teléfono.</strong></p>
 
-    <h2>🔥 S:.S:.VI-66 - NO ES PARA TODOS ⚙️</h2>
-    <p><strong>S:.S:.VI-66</strong> 💀 no es una marca cualquiera. Es la marca que usan solo las personas que quieren destacar y no ser del montón. 👺</p>
-    <p><strong class="leyenda-arabe">نحن الأفضل</strong> - No lo decimos nosotros, lo demuestra nuestra experiencia. 📱🎯</p>
+    <h2>🎯 POR ESO CREAMOS ESTO ⚙️</h2>
+    <p>Aquí eliges tu marca y tu modelo, y el sistema hace el resto. Calcula <strong>tu</strong> sensibilidad, <strong>tu</strong> DPI, <strong>tu</strong> botón de disparo y <strong>tus</strong> ajustes técnicos. Nada de números al azar y nada de copiar y pegar. ⚙️📱</p>
 
-    <h2>⚙️ 9 AÑOS DE EXPERIENCIA NOS AVALAN 👹</h2>
-    <p>Nos avalan <strong>más de 9 años de experiencia en Free Fire</strong>. 📱 Desde el inicio hasta hoy. 🇦🇱</p>
-    <p>Por eso podemos decir con orgullo: <strong class="leyenda-arabe">نحن الأفضل</strong> 💀 Porque nuestro desarrollo no es copia, es hecho por nosotros desde cero. ⚙️</p>
+    <div class="bienvenida-aviso">
+      <span class="aviso-titulo">📱 SOLO CELULARES 🇦🇱</span>
+      Nuestro sistema cuenta con <b>más de 1,000 dispositivos</b>: cualquier marca y cualquier modelo de celular.<br>
+      ⚠️ Aplica únicamente a <b>celulares</b>. No incluye tablets.
+    </div>
 
-    <h2>📱 MENÚ S:.S:.VI-66 - OPTIMIZACIÓN REAL 💀</h2>
-    <p>Nuestro <strong>Menú S:.S:.VI-66</strong> 🇦🇱 es más que una sensi, es un complemento completo modulado para que <strong>solo afecte cuando juegas</strong>. 👹</p>
-    <p><strong>¿Qué trae? 👺</strong></p>
-    <ul>
-      <li><strong>📱 DNS Mejorado para Juegos:</strong> Optimizamos tu DNS para menos lag y conexión más estable. 🇦🇱</li>
-      <li><strong>⚙️ Optimización Táctil del Sistema:</strong> Respuesta más rápida. 🔥</li>
-      <li><strong>🎯 Sensibilidades Rápidas y Bien Hechas:</strong> Usualmente damos sensis rápidas que levantan mira y pegan rojo más fácil, calibradas según tu teléfono. 💀</li>
-      <li><strong>🔥 Módulo Inteligente:</strong> Solo afecta cuando juegas, no es permanente. 📱</li>
-      <li><strong>👺 نحن الأفضل:</strong> Porque todo está relacionado 100% a tu modelo, no son números al azar.</li>
-    </ul>
+    <h2>💀 ¿POR QUÉ NOS CONSIDERAMOS LOS MEJORES? 👺</h2>
+    <p>No por decirlo. <strong>Por cómo trabajamos.</strong> 🔥</p>
 
-    <h2>📱 COMPATIBILIDAD OFICIAL S:.S:.VI-66 ⚙️</h2>
-    <p><strong>👹 MENÚ S:.S:.VI-66:</strong> Solamente para <strong>ANDROID</strong> 🇦🇱⚙️ - Trae DNS, sistema, DPI y módulo completo.</p>
-    <p><strong>🎯 GENERADOR S:.S:.VI-66:</strong> Para <strong>ANDROID &amp; iOS</strong> 📱🔥 - Sensi exacta según tu modelo.</p>
+    <details>
+      <summary>🔥 VER 6 RAZONES Y TU RECORRIDO</summary>
 
-    <h2>💀 S:.S:.VI-66 - SOLO PARA LOS QUE DESTACAN 👹</h2>
-    <p>Esta marca no la usa cualquiera. 🇦🇱 <strong>S:.S:.VI-66</strong> es para los que están hartos de ser del montón. 🎯🔥</p>
-    <p>Si quieres ser del montón, hay muchas páginas.<br>
-    Si quieres destacar y ser parte de <strong class="leyenda-arabe">نحن الأفضل</strong>, ya sabes dónde estás. 📱⚙️</p>
+      <h2>🎯 PRECISIÓN REAL</h2>
+      <p>Cada teléfono responde distinto. Por eso cada resultado se calcula según el tuyo.</p>
+
+      <h2>⚙️ UN SISTEMA COMPLETO</h2>
+      <p>General, Punto Rojo, 2x, 4x, Francotirador, Cámara 360°, DPI y botón de disparo. <strong>Todo conectado, todo coherente.</strong></p>
+
+      <h2>📱 ANDROID &amp; iOS</h2>
+      <p>Sin importar qué teléfono uses, aquí hay un lugar para ti. El <strong>Menú VIP</strong>, con DNS y módulo inteligente, es exclusivo para <strong>Android</strong>. 🇦🇱</p>
+
+      <h2>👺 LO QUE USAN LOS QUE JUEGAN EN SERIO</h2>
+      <p>HUDs de jugadores reconocidos, combos para cada modalidad y el clan oficial, para que cambies tu jugabilidad completa y no solo un número.</p>
+
+      <h2>🔥 MEJORA CONSTANTE</h2>
+      <p>Lo revisamos, lo corregimos y lo perfeccionamos. Un sistema que no evoluciona se queda atrás, y <strong>nosotros no nos quedamos.</strong></p>
+
+      <h2>👹 RESPALDO OFICIAL</h2>
+      <p>Soporte dentro del generador. Si algo no te queda claro, hay alguien del otro lado. ⚙️</p>
+
+      <h2>🚀 TU RECORRIDO, PASO A PASO</h2>
+      <p>📱 Elige tu modelo → 🎯 Genera tu sensibilidad → 🔥 Calcula tu botón de disparo → ⚙️ Aplica tus ajustes → 👺 Descubre HUDs, combos y clan → 🎁 Descarga lo tuyo.</p>
+
+      <h2>💀 ESTO NO ES SUERTE. ES MÉTODO.</h2>
+      <p>Y cuando lo sientas en tus manos, vas a entender por qué lo hacemos así. 👹</p>
+    </details>
 
     <div class="leyenda-cierre">
-      <strong>👹 S:.S:.VI-66 OFICIAL 🇦🇱</strong>
-      <strong>🎯 نحن الأفضل - 9 AÑOS | DNS | MÓDULO INTELIGENTE | SENSIS RÁPIDAS 💀</strong>
-      <strong>⚙️ الأفضل - LOS QUE DESTACAN 🔥📱</strong>
+      <strong>🇦🇱 S:.S:.VI-66 — نحن الأفضل</strong>
+      <strong>👑 PRECISIÓN · OPTIMIZACIÓN · EXPERIENCIA 🔥</strong>
     </div>
   </div>
 
