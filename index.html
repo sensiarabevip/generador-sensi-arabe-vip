@@ -5,6 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generador Oficial - Sensi Árabe Vip</title>
+<meta name="theme-color" content="#050505">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Sensi Árabe VIP">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2353,6 +2361,82 @@
     letter-spacing: 1px;
     animation: textoParpadeo 2.4s ease-in-out infinite;
   }
+
+  /* ---- Instalar app (solo se ve fuera de Telegram y si aún no está instalada) ---- */
+  #btn-instalar-app {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    min-width: 0;
+    max-width: calc(100% - 24px);
+    margin: 0;
+    z-index: 1200;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid #E10600;
+    background: rgba(10, 0, 0, 0.72);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: bold;
+    letter-spacing: .4px;
+    cursor: pointer;
+    text-shadow: 0 0 6px #E10600;
+    box-shadow: 0 0 12px rgba(225,6,0,0.6), inset 0 0 8px rgba(225,6,0,0.2);
+    animation: pulsoInstalar 2.2s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @keyframes pulsoInstalar {
+    0%, 100% { box-shadow: 0 0 8px rgba(225,6,0,0.45), inset 0 0 6px rgba(225,6,0,0.15); }
+    50%      { box-shadow: 0 0 20px rgba(225,6,0,0.95), inset 0 0 10px rgba(225,6,0,0.3); }
+  }
+  #guia-instalar {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: rgba(0,0,0,0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+  }
+  .guia-instalar-caja {
+    width: 100%;
+    max-width: 360px;
+    padding: 22px 20px;
+    border-radius: 18px;
+    border: 1px solid #B026FF;
+    background: #0B0010;
+    color: #F1F1F1;
+    text-align: left;
+    line-height: 1.65;
+    font-size: 14px;
+    box-shadow: 0 0 22px rgba(176,38,255,0.6), inset 0 0 16px rgba(176,38,255,0.15);
+  }
+  .guia-instalar-caja h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    text-align: center;
+    color: #FFFFFF;
+    text-shadow: 0 0 8px #B026FF, 0 0 18px #B026FF;
+  }
+  .guia-instalar-caja ol { margin: 8px 0 14px 0; padding-left: 20px; }
+  .guia-instalar-caja li { margin-bottom: 8px; }
+  .guia-instalar-caja button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #E10600;
+    background: #150505;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(225,6,0,0.55);
+  }
 </style>
 </head>
 <body>
@@ -3095,6 +3179,16 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
     <div class="frase-final fase4-frase">
       الأفضل في التكوينات الداخلية
     </div>
+  </div>
+</div>
+
+<!-- ================= INSTALAR APP (PWA) ================= -->
+<button type="button" id="btn-instalar-app" class="oculto">📲 Instalar app</button>
+<div id="guia-instalar" class="oculto">
+  <div class="guia-instalar-caja">
+    <h3 id="guia-instalar-titulo">📲 Instala la app</h3>
+    <ol id="guia-instalar-pasos"></ol>
+    <button type="button" id="guia-instalar-cerrar">Entendido</button>
   </div>
 </div>
 
@@ -4147,7 +4241,10 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
   /* ================= INTEGRACIÓN TELEGRAM MINI APP =================
      Sin tocar fondos/tema/colores ni Firebase: solo vibración (haptics).
      Si se abre fuera de Telegram, todo esto no hace nada (no rompe nada). */
-  const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  /* Solo se considera "dentro de Telegram" si realmente hay datos de inicio;
+     fuera de Telegram (navegador, app instalada, APK) usamos alternativas. */
+  const enTelegram = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
+  const tgApp = enTelegram ? window.Telegram.WebApp : null;
 
   if (tgApp) {
     tgApp.ready();
@@ -4157,6 +4254,12 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
   function vibrarTelegram(tipo) {
     if (tgApp && tgApp.HapticFeedback) {
       tgApp.HapticFeedback.impactOccurred(tipo || "medium");
+    } else if (navigator.vibrate) {
+      // Fuera de Telegram (Android): vibración del propio teléfono.
+      try {
+        const ms = tipo === "heavy" || tipo === "rigid" ? 40 : tipo === "light" ? 10 : 20;
+        navigator.vibrate(ms);
+      } catch (e) {}
     }
   }
 
@@ -4269,11 +4372,32 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
      disponible; si el cliente de Telegram es viejo y no lo soporta,
      cae en mostrar la imagen más grande con el aviso de mantener
      presionada para guardar (tampoco sale de la app). */
-  function descargarFotoFase4(url, nombreArchivo, imgElemento) {
-    const tg = window.Telegram && window.Telegram.WebApp;
+  async function descargarFotoFase4(url, nombreArchivo, imgElemento) {
+    const tg = enTelegram ? window.Telegram.WebApp : null;
     if (tg && typeof tg.downloadFile === "function") {
       tg.downloadFile({ url, file_name: nombreArchivo }, () => {});
-    } else {
+      return;
+    }
+    // Fuera de Telegram (navegador / app instalada): descarga real.
+    try {
+      const resp = await fetch(url);
+      const blob = await resp.blob();
+      const archivo = new File([blob], nombreArchivo, { type: blob.type || "image/jpeg" });
+      // 1) Hoja de compartir del teléfono (en iPhone permite "Guardar imagen").
+      if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+        await navigator.share({ files: [archivo] });
+        return;
+      }
+      // 2) Descarga directa.
+      const enlace = document.createElement("a");
+      enlace.href = URL.createObjectURL(blob);
+      enlace.download = nombreArchivo;
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
+      setTimeout(() => URL.revokeObjectURL(enlace.href), 5000);
+    } catch (err) {
+      if (err && err.name === "AbortError") return;   // cerró la hoja de compartir
       imgElemento.scrollIntoView({ behavior: "smooth", block: "center" });
       alert("Mantén presionada la imagen y elige \"Guardar imagen\" para descargarla.");
     }
@@ -4838,7 +4962,7 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
       if (input.value.trim() === clave) {
         error.classList.add("oculto");
         vibrarTelegram("medium");
-        const tg = window.Telegram && window.Telegram.WebApp;
+        const tg = enTelegram ? window.Telegram.WebApp : null;
         if (tg && typeof tg.openLink === "function") {
           tg.openLink(encodeURI(url));
         } else {
@@ -4854,6 +4978,75 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
     });
   });
 
+</script>
+
+<script>
+/* ================= APP INSTALABLE (PWA) =================
+   - Registra el service worker (sw.js).
+   - Muestra el botón "Instalar app" solo en la pantalla del candado, y solo
+     fuera de Telegram y si la app aún no está instalada.
+   - Android/Chrome: abre el cuadro de instalación.
+   - iPhone/Safari: muestra la guía "Compartir > Agregar a pantalla de inicio". */
+(function () {
+  var enTelegram = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
+  var instalada = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+                  window.navigator.standalone === true;
+
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+
+  var btn = document.getElementById("btn-instalar-app");
+  var guia = document.getElementById("guia-instalar");
+  var pasos = document.getElementById("guia-instalar-pasos");
+  var candado = document.getElementById("candado-overlay");
+  if (!btn || enTelegram || instalada) return;
+
+  var esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var promptGuardado = null;
+  var disponible = esIOS;
+
+  function sincronizar() {
+    var candadoVisible = candado && !candado.classList.contains("oculto");
+    btn.classList.toggle("oculto", !(disponible && candadoVisible));
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    promptGuardado = e;
+    disponible = true;
+    sincronizar();
+  });
+  window.addEventListener("appinstalled", function () {
+    disponible = false;
+    sincronizar();
+  });
+  if (candado && window.MutationObserver) {
+    new MutationObserver(sincronizar).observe(candado, { attributes: true, attributeFilter: ["class"] });
+  }
+  sincronizar();
+
+  function abrirGuia() {
+    pasos.innerHTML = esIOS
+      ? "<li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón <b>Compartir</b> ⬆️ (abajo en el centro).</li><li>Elige <b>Agregar a pantalla de inicio</b>.</li><li>Toca <b>Agregar</b>. ¡Listo! Ya tienes la app. 👹</li>"
+      : "<li>Toca el menú <b>⋮</b> de tu navegador.</li><li>Elige <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</li><li>Confirma. ¡Listo! 👹</li>";
+    guia.classList.remove("oculto");
+  }
+  btn.addEventListener("click", function () {
+    if (promptGuardado) {
+      promptGuardado.prompt();
+      promptGuardado.userChoice.then(function () { promptGuardado = null; }).catch(function () {});
+    } else {
+      abrirGuia();
+    }
+  });
+  document.getElementById("guia-instalar-cerrar").addEventListener("click", function () {
+    guia.classList.add("oculto");
+  });
+})();
 </script>
 
 </body>
