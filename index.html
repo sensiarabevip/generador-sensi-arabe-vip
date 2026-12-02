@@ -3305,12 +3305,31 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
       .trim();
   }
 
+  // Acceso recordado: si ya acertó la contraseña antes en este dispositivo,
+  // entra directo a la Fase 2. Si la contraseña cambió en Firestore, se
+  // vuelve a pedir. Si no hay conexión, se deja pasar.
+  (async () => {
+    let guardada = null;
+    try { guardada = localStorage.getItem("accesoOK"); } catch (_) {}
+    if (!guardada) return;
+    mostrarBienvenida();
+    try {
+      const cfg = await getDoc(doc(db, "config", "acceso"));
+      const real = limpiarTexto(cfg.exists() ? cfg.data().password : "666");
+      if (limpiarTexto(guardada) !== real) {
+        try { localStorage.removeItem("accesoOK"); } catch (_) {}
+        location.reload();
+      }
+    } catch (_) {}
+  })();
+
   btnCandado.addEventListener("click", async () => {
     const intento = limpiarTexto(inputCandado.value);
     try {
       const cfgDoc = await getDoc(doc(db, "config", "acceso"));
       const passwordReal = limpiarTexto(cfgDoc.exists() ? cfgDoc.data().password : "666");
       if (intento === passwordReal) {
+        try { localStorage.setItem("accesoOK", passwordReal); } catch (_) {}
         mostrarBienvenida();
       } else {
         candadoError.style.display = "block";
@@ -4382,6 +4401,17 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
     try {
       const resp = await fetch(url);
       const blob = await resp.blob();
+      // 0) App de Android (APK): guarda directo en la galería (carpeta Pictures/SensiArabeVIP).
+      if (window.AndroidGuardar && typeof window.AndroidGuardar.guardar === "function") {
+        const base64 = await new Promise((ok, fallo) => {
+          const lector = new FileReader();
+          lector.onload = () => ok(String(lector.result).split(",")[1] || "");
+          lector.onerror = fallo;
+          lector.readAsDataURL(blob);
+        });
+        window.AndroidGuardar.guardar(base64, nombreArchivo, blob.type || "image/jpeg");
+        return;
+      }
       const archivo = new File([blob], nombreArchivo, { type: blob.type || "image/jpeg" });
       // 1) Hoja de compartir del teléfono (en iPhone permite "Guardar imagen").
       if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
