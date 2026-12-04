@@ -3,7 +3,7 @@
 <head>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Generador Oficial - Sensi Árabe Vip</title>
 <meta name="theme-color" content="#050505">
 <link rel="manifest" href="manifest.json">
@@ -2437,9 +2437,67 @@
     cursor: pointer;
     box-shadow: 0 0 12px rgba(225,6,0,0.55);
   }
+
+  /* ================= PANTALLA DE INICIO (splash) ================= */
+  #splash {
+    position: fixed; inset: 0; z-index: 99999;
+    background: radial-gradient(circle at 50% 42%, #4a0000 0%, #140000 48%, #000 85%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 34px; transition: opacity .45s ease;
+  }
+  #splash.fuera { opacity: 0; pointer-events: none; }
+  #splash img {
+    width: min(64vw, 270px); height: auto;
+    filter: drop-shadow(0 0 26px #E10600);
+    animation: splashLatido 1.5s ease-in-out infinite;
+  }
+  .splash-barra { width: min(54vw, 210px); height: 4px; border-radius: 4px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .splash-barra i { display: block; height: 100%; width: 42%; border-radius: 4px; background: linear-gradient(90deg, #8C6A16, #F2D675, #8C6A16); animation: splashBarra 1.15s ease-in-out infinite; }
+  @keyframes splashLatido {
+    0%, 100% { transform: scale(0.97); filter: drop-shadow(0 0 16px #E10600); }
+    50%      { transform: scale(1.04); filter: drop-shadow(0 0 40px #FF2A1F); }
+  }
+  @keyframes splashBarra { 0% { transform: translateX(-110%); } 100% { transform: translateX(250%); } }
+
+  /* ================= SENSACIÓN DE APP =================
+     Sin rebote al llegar al tope del scroll y sin el destello azul al tocar. */
+  html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+  #candado-overlay, #bienvenida-overlay, #fase4-overlay, #fase5-overlay, #fase6-overlay { overscroll-behavior: contain; }
+
+  /* ================= iPHONE CON NOTCH =================
+     Con viewport-fit=cover el fondo llega de borde a borde; estos márgenes
+     evitan que el notch o la barra de abajo tapen botones o textos.
+     En celulares sin notch valen 0 y todo queda igual que antes. */
+  @supports (padding: max(0px)) {
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    #candado-overlay, #bienvenida-overlay, #fase4-overlay {
+      padding-top: max(24px, env(safe-area-inset-top));
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      padding-left: max(24px, env(safe-area-inset-left));
+      padding-right: max(24px, env(safe-area-inset-right));
+    }
+    #fase5-overlay, #fase6-overlay {
+      padding-top: max(24px, env(safe-area-inset-top));
+      padding-bottom: max(60px, calc(env(safe-area-inset-bottom) + 30px));
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+    }
+    #btn-instalar-app {
+      top: max(12px, calc(env(safe-area-inset-top) + 8px));
+      right: max(12px, calc(env(safe-area-inset-right) + 8px));
+    }
+  }
 </style>
 </head>
 <body>
+
+<!-- ================= PANTALLA DE INICIO ================= -->
+<div id="splash"><img src="Logo_bloqueo.png" alt="Sensi Árabe VIP"><div class="splash-barra"><i></i></div></div>
 
 <!-- ================= CANDADO DE ACCESO ================= -->
 <div id="candado-overlay">
@@ -4188,6 +4246,7 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
   }
 
   function mostrarFase4() {
+    vibrarTelegram("heavy"); // cambio de fase
     contenidoGenerador.classList.add("oculto");
     fase4Overlay.classList.remove("oculto");
     pausarOtrosVideosBg("video-fase4-bg");
@@ -4204,6 +4263,7 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
   }
 
   function mostrarFase5() {
+    vibrarTelegram("heavy"); // cambio de fase
     fase4Overlay.classList.add("oculto");
     document.getElementById("fase5-overlay").classList.remove("oculto");
     pausarOtrosVideosBg("video-fase5-bg");
@@ -4281,6 +4341,12 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
       } catch (e) {}
     }
   }
+
+  // Vibración suave al tocar cualquier botón neón (Generar, Guardar, Obtener, etc.)
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button.btn-rojo-neon, button.btn-morado-neon");
+    if (b && !b.disabled) vibrarTelegram("light");
+  }, true);
 
   /* ================= FASE 4: TRES BUSCADORES (HUD / COMBO / CLAN) =================
      Estructura en Firestore (el usuario la va llenando desde la consola,
@@ -4934,6 +5000,7 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
   );
 
   function mostrarFase6() {
+    vibrarTelegram("heavy"); // cambio de fase
     document.getElementById("fase5-overlay").classList.add("oculto");
     document.getElementById("fase6-overlay").classList.remove("oculto");
     pausarOtrosVideosBg("video-fase6-bg");
@@ -5079,5 +5146,25 @@ Y si tú también quieres ser diferente, llevar tu jugabilidad a otro nivel, dem
 })();
 </script>
 
+
+<script>
+/* Pantalla de inicio: se queda mínimo ~0.9 s y se quita al terminar de cargar
+   (o a los 3.5 s como máximo, por si algo tarda). */
+(function () {
+  var s = document.getElementById("splash");
+  if (!s) return;
+  var t0 = Date.now(), listo = false;
+  function quitar() {
+    if (listo) return; listo = true;
+    setTimeout(function () {
+      s.classList.add("fuera");
+      setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 600);
+    }, Math.max(0, 900 - (Date.now() - t0)));
+  }
+  if (document.readyState === "complete") quitar();
+  else window.addEventListener("load", quitar);
+  setTimeout(quitar, 3500);
+})();
+</script>
 </body>
 </html>
